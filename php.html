@@ -1,0 +1,30 @@
+<?php
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $targetDir = "uploads/";
+    $targetFile = $targetDir . basename($_FILES["userFile"]["name"]);
+    $uploadOk = true;
+    $imageFileType = strtolower(pathinfo($targetFile, PATHINFO_EXTENSION));
+
+    // 1. Check if it's a real image (basic validation)
+    $check = getimagesize($_FILES["userFile"]["tmp_name"]);
+    if($check === false) {
+        echo "File is not an image.";
+        $uploadOk = false;
+    }
+
+    // 2. Allow certain file formats
+    $allowedTypes = ['jpg', 'png', 'jpeg', 'gif', 'mp4', 'mov'];
+    if(!in_array($imageFileType, $allowedTypes)) {
+        echo "Sorry, only JPG, PNG, GIF, MP4 & MOV files are allowed.";
+        $uploadOk = false;
+    }
+
+    // 3. Save the file if all checks pass
+    if ($uploadOk && move_uploaded_file($_FILES["userFile"]["tmp_name"], $targetFile)) {
+        echo "The file has been uploaded.";
+        // Here you could save the file path ($targetFile) to a database
+    } else {
+        echo "Sorry, there was an error uploading your file.";
+    }
+}
+?>
